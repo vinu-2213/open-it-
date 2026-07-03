@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:linear-gradient(135deg,#ffb6c1,#ffd1dc,#ffe4ec);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Floating Hearts */
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+color:#ff2d55;
+font-size:25px;
+animation:float linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) scale(.8);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) scale(1.4);
+opacity:0;
+}
+
+}
+
+.container{
+text-align:center;
+padding:30px;
+max-width:800px;
+}
+
+#teddy{
+width:260px;
+animation:jump 2s infinite;
+}
+
+@keyframes jump{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-12px);
+}
+
+}
+
+h1{
+margin-top:20px;
+font-size:38px;
+color:#d6004c;
+}
+
+button{
+margin-top:25px;
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:#ff4081;
+color:white;
+box-shadow:0 0 20px #ff4f91;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#messageSection{
+display:none;
+animation:fade 1.5s;
+}
+
+#message{
+
+    width:700px;
+    height:320px;
+
+    margin:30px auto;
+    padding:25px;
+
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.4);
+    border-radius:20px;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.15);
+
+    color:#8b0048;
+    font-size:22px;
+    line-height:38px;
+
+    text-align:left;
+    white-space:pre-wrap;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    scrollbar-width:none;      /* Firefox */
+}
+
+#message::-webkit-scrollbar{
+    display:none;              /* Chrome, Edge */
+}
+
+
+#videoSection{
+display:none;
+animation:fade 2s;
+}
+
+video{
+margin-top:20px;
+width:80%;
+max-width:800px;
+border-radius:20px;
+box-shadow:0 0 30px hotpink;
+}
+
+#finalMessage{
+
+display:none;
+
+margin-top:35px;
+
+padding:25px;
+
+width:80%;
+
+max-width:700px;
+
+margin-left:auto;
+
+margin-right:auto;
+
+background:rgba(255,255,255,.30);
+
+backdrop-filter:blur(15px);
+
+border-radius:20px;
+
+font-size:26px;
+
+line-height:42px;
+
+color:#d1005d;
+
+animation:fadeIn 2s;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+#endText{
+display:none;
+margin-top:20px;
+font-size:35px;
+color:#d1005d;
+font-weight:bold;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.9);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+</style>
+</head>
+
+<body>
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hearts"></div>
+
+<!-- FIRST SCREEN -->
+
+<div class="container" id="startScreen">
+
+<img src="teddy.png" id="teddy">
+
+<h1>I'm Sorry ❤️</h1>
+
+<button onclick="startMessage()">Open 💌</button>
+
+</div>
+
+<!-- MESSAGE -->
+
+<div class="container" id="messageSection">
+
+<h1>For You ❤️</h1>
+
+<div id="message"></div>
+
+</div>
+
+<!-- VIDEO -->
+
+<div class="container" id="videoSection">
+
+    <video id="myVideo" controls autoplay>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <div id="finalMessage">
+        ❤️ Thank you for watching till the end ❤️
+
+        <br><br>
+
+        I know I made mistakes...
+        But I won't repeat it again, Forgive me please 
+        
+    </div>
+
+</div>
+
+<script>
+
+////////////////////////////////////
+// Floating Hearts
+////////////////////////////////////
+
+const hearts=document.querySelector(".hearts");
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+heart.style.fontSize=(18+Math.random()*25)+"px";
+
+hearts.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},9000);
+
+}
+
+setInterval(createHeart,250);
+
+////////////////////////////////////
+// Message
+////////////////////////////////////
+
+const message=`I am sorry, Block chey anagane ala cheseyala, nitho matlada kunda ela untanu nenu,Thappu nade over ga react ayanu , ala react avakunda undalsindi,I am sorry please unblock chey, Nenu undalenu ani niku baga telusu, roju anta nuvu pete yes or no message kosam eduruchustu unta, message vachina tarvatha hamaya reply ichindi anni happy gaa unta malli epudepudu 11 avutunda txt chedam ani eduruchustu unta, ninu pichi gaa premistunane nenu, ninundi oche oka msg kosam eni sarlu check cheskuntano telusa. Sorry edo block chey ananu kani .....navala kavadam ledu please unblock chey nenu em txt petanu just tinava vitiki minchi em matladanu please eee pandi ni shaminchu. Sorry niku epudu nenu edo oka edava pani chesi chiraku tepistuna, inka cheyanu I am sorry. Nenu entha try chesina nuvu naku padavu ani telusu aina parledu nenu preminchadam apanu and adento gani roju roju inka increase avutune undi ni mida prema ekuv avutundi, Mrg levagane modhati alochana nuvu and night padukunapudu chivari alochana nuve Aneesha. Inkosari block chei ani kuda ananu please I am sorry `;
+
+let i=0;
+
+function startMessage(){
+
+    // Play background music
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.35;      // 35% volume
+    music.play();
+
+    document.getElementById("startScreen").style.display="none";
+
+    document.getElementById("messageSection").style.display="block";
+
+    typeWriter();
+
+}
+
+function typeWriter(){
+
+    if(i < message.length){
+
+        const msgBox = document.getElementById("message");
+
+        msgBox.innerHTML += message.charAt(i);
+
+        msgBox.scrollTop = msgBox.scrollHeight;
+
+        i++;
+
+        setTimeout(typeWriter,45);
+
+    }
+    else{
+
+        setTimeout(showVideo,2000);
+
+    }
+}
+////////////////////////////////////
+// Video
+////////////////////////////////////
+
+function showVideo(){
+
+document.getElementById("messageSection").style.display="none";
+
+document.getElementById("videoSection").style.display="block";
+
+const video=document.getElementById("myVideo");
+
+video.play();
+
+video.onended = function(){
+
+document.getElementById("finalMessage").style.display = "block";
+
+window.scrollTo({
+    top:document.body.scrollHeight,
+    behavior:"smooth"
+});
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
